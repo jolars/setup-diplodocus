@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0](https://github.com/jolars/setup-diplodocus/compare/v1.8.0...v1.9.0) (2026-12-04)
+
+### Features
+
+- default to Diplodocus v0.20.0 (#19) ([`1fd93fc`](https://github.com/jolars/setup-diplodocus/commit/1fd93fc75bb84bbbba12d6f06e5f284bc9a4ef7c))
+
 ## [1.8.0](https://github.com/jolars/setup-diplodocus/compare/v1.7.0...v1.8.0) (2026-11-25)
 
 ### Features
