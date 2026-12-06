@@ -147,3 +147,16 @@ jobs:
       - name: Report pending release configuration
         if: env.RELEASE_TOKEN == ''
         run: echo '::notice::Set the RELEASE_TOKEN repository secret to enable Versionary releases.'
+
+  required-ci:
+    name: "Required CI (CI)"
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: ["lint", "test-installers", "test-action", "all-tests-passed"]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require CI to succeed
+        env:
+          JOB_RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          jq -e 'any(.[]; . == "success") and all(.[]; . == "success" or . == "skipped")' <<< "$JOB_RESULTS"
