@@ -38,6 +38,12 @@
       "semanticCommitScope": null,
       "commitMessageTopic": "default Diplodocus CLI",
       "commitMessageExtra": "to v{{{newVersion}}}"
+    },
+    {
+      "matchDatasources": ["custom.diplodocus"],
+      "matchPackageNames": ["jolars/diplodocus"],
+      "matchUpdateTypes": ["patch"],
+      "semanticCommitType": "fix"
     }
   ]
 }
