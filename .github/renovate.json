@@ -31,7 +31,8 @@
     {
       "matchDatasources": ["custom.diplodocus"],
       "matchPackageNames": ["jolars/diplodocus"],
-      "automerge": false,
+      "automerge": true,
+      "platformAutomerge": false,
       "reviewers": ["jolars"],
       "separateMajorMinor": false,
       "semanticCommitType": "feat",
