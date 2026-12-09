@@ -1,6 +1,43 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>jolars/renovate-config"],
-  "enabledManagers": ["github-actions"],
-  "includePaths": [".github/**", "action.yml"]
+  "enabledManagers": ["github-actions", "custom.regex"],
+  "includePaths": [".github/**", "action.yml", "README.md"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["action.yml", "README.md"],
+      "matchStrings": [
+        "(?:^|\\r?\\n)  version:\\r?\\n(?:    [a-z]+: [^\\r\\n]*\\r?\\n)*    default: \"(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)\"",
+        "The default Diplodocus version is `(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)`",
+        "(?:^|\\r?\\n)[ ]*\\| `version` \\| `(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)`[ ]*\\|"
+      ],
+      "datasourceTemplate": "custom.diplodocus",
+      "depNameTemplate": "jolars/diplodocus",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "customDatasources": {
+    "diplodocus": {
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/jolars/diplodocus/releases?per_page=100",
+      "transformTemplates": [
+        "[$[draft = false and prerelease = false and $contains(tag_name, /^v[0-9]+\\.[0-9]+\\.[0-9]+$/)]]",
+        "($archives := ['diplodocus-x86_64-unknown-linux-gnu.tar.xz', 'diplodocus-aarch64-unknown-linux-gnu.tar.xz', 'diplodocus-x86_64-apple-darwin.tar.xz', 'diplodocus-aarch64-apple-darwin.tar.xz', 'diplodocus-x86_64-pc-windows-msvc.zip', 'diplodocus-aarch64-pc-windows-msvc.zip']; $required := $append($archives, $archives.($ & '.sha256')); [$[($names := assets.name; $count($required[$not($ in $names)]) = 0)]])",
+        "{'sourceUrl': 'https://github.com/jolars/diplodocus', 'releases': [$.{'version': $substring(tag_name, 1), 'releaseTimestamp': published_at, 'changelogUrl': html_url}]}"
+      ]
+    }
+  },
+  "packageRules": [
+    {
+      "matchDatasources": ["custom.diplodocus"],
+      "matchPackageNames": ["jolars/diplodocus"],
+      "automerge": false,
+      "reviewers": ["jolars"],
+      "separateMajorMinor": false,
+      "semanticCommitType": "feat",
+      "semanticCommitScope": null,
+      "commitMessageTopic": "default Diplodocus CLI",
+      "commitMessageExtra": "to v{{{newVersion}}}"
+    }
+  ]
 }
