@@ -33,7 +33,6 @@
       "matchPackageNames": ["jolars/diplodocus"],
       "automerge": true,
       "platformAutomerge": false,
-      "reviewers": ["jolars"],
       "separateMajorMinor": false,
       "semanticCommitType": "feat",
       "semanticCommitScope": null,
