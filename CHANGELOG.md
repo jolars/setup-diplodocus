@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.11.0](https://github.com/jolars/setup-diplodocus/compare/v1.10.0...v1.11.0) (2026-12-10)
+
+### Features
+
+- update default diplodocus cli to v0.22.0 (#24) ([`b0a4ed3`](https://github.com/jolars/setup-diplodocus/commit/b0a4ed304cc84a0fd33c9dca3beada20b44fde1b))
+
 ## [1.10.0](https://github.com/jolars/setup-diplodocus/compare/v1.9.0...v1.10.0) (2026-12-05)
 
 ### Features
